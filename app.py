@@ -40,11 +40,11 @@ PEXELS_API_KEY = os.environ.get("PEXELS_API_KEY")
 PIXABAY_API_KEY = os.environ.get("PIXABAY_API_KEY")
 GOOGLE_CREDENTIALS_JSON = os.environ.get("GOOGLE_CREDENTIALS_JSON", "")
 
-# ✅ ID FISSO SIGNIFICATO DEI SOGNI (SOSTITUISCI CON TUO SPREADSHEET_ID!)
-SPREADSHEET_ID = "1okc3JU-dhnmHHFwuW39NClBNbvEeADOE4pzw1SE3HA4"
+# ✅ ID FISSO BITCOIN & CRYPTO STRATEGIE
+SPREADSHEET_ID = "1THCX649zKaSP9hJRu0HW98H6ELj6egWl5qL3NVwh3nA"
 
-# 🔔 Webhook flusso 2 (Significato dei Sogni)
-N8N_WEBHOOK_URL_FLUSSO2 = os.environ.get("N8N_WEBHOOK_URL_SIGNIFICATO_DEI_SOGNI_FLUSSO2", "https://andreas84.app.n8n.cloud/webhook/Significato-dei-sogni-flusso-2-workflow-b")
+# 🔔 Webhook flusso 2 (Bitcoin & Crypto Strategie)
+N8N_WEBHOOK_URL_FLUSSO2 = os.environ.get("N8N_WEBHOOK_URL_BITCOIN_CRYPTO_STRATEGIE_FLUSSO2", "https://andreas84.app.n8n.cloud/webhook/bitcoin-crypto-strategie-flusso-2-workflow-b")
 
 jobs = {}
 MAX_JOBS = 50
@@ -107,7 +107,7 @@ def cleanup_old_videos(s3_client, current_key):
 def notify_n8n_flusso2(job):
     """Invia webhook a n8n quando il job è completato."""
     if not N8N_WEBHOOK_URL_FLUSSO2:
-        print("⚠️ N8N_WEBHOOK_URL_SIGNIFICATO_DEI_SOGNI_FLUSSO2 non configurata, skip webhook", flush=True)
+        print("⚠️ N8N_WEBHOOK_URL_BITCOIN_CRYPTO_STRATEGIE_FLUSSO2 non configurata, skip webhook", flush=True)
         return
 
     try:
@@ -121,85 +121,73 @@ def notify_n8n_flusso2(job):
             "row_id": job.get("row_number") or job.get("data", {}).get("row_id"),
             "keywords": job.get("data", {}).get("keywords"),
             "playlist": job.get("data", {}).get("playlist"),
-            "channel": "significato_sogni",
+            "channel": "bitcoin_crypto_strategie",
         }
         resp = requests.post(N8N_WEBHOOK_URL_FLUSSO2, json=payload, timeout=15)
         print(f"🔔 Webhook n8n flusso2 status={resp.status_code}", flush=True)
     except Exception as e:
         print(f"⚠️ Errore invio webhook n8n flusso2: {e}", flush=True)
 # -------------------------------------------------
-# Mapping SCENA → QUERY visiva (canale SIGNIFICATO DEI SOGNI)
+# Mapping SCENA → QUERY visiva (canale BITCOIN & CRYPTO STRATEGIE)
 # -------------------------------------------------
 def pick_visual_query(context: str, keywords_text: str = "") -> str:
-    """Query ottimizzate per B-roll SOGNI: atmosfera onirica, simboli, introspezione psicologica."""
+    """Query ottimizzate per B-roll CRYPTO: Bitcoin, charts, trading, investment, blockchain, financial."""
     ctx = (context or "").lower()
     kw = (keywords_text or "").lower()
     
-    base = "dreamlike night sky surreal clouds moonlight abstract shapes introspective person thinking"
+    base = "bitcoin cryptocurrency trading charts investment financial blockchain digital currency"
     
-    if any(w in ctx for w in ["ricorrent", "sempre lo stesso", "ripet", "loop"]):
-        return "repeating corridor endless hallway looping doors abstract repetition surreal pattern"
-    if any(w in ctx for w in ["ansia", "paura", "terror", "incubo", "angoscia", "panico"]):
-        return "dark corridor shadowy figure dramatic lighting person stressed surreal nightmare atmosphere"
-    if any(w in ctx for w in ["ex", "relazione", "amore", "partner", "fidanzat"]):
-        return "couple silhouette at night distant people city lights person looking old photos emotional"
-    if any(w in ctx for w in ["famiglia", "genitori", "madre", "padre", "figli", "bambin"]):
-        return "family silhouettes warm home interior parents with child soft light nostalgic atmosphere"
-    if any(w in ctx for w in ["morte", "lutto", "perdita", "funerale", "addio"]):
-        return "lonely person cemetery sunset field person sitting alone bench reflective grief mood"
-    if any(w in ctx for w in ["volare", "volo", "libertà", "libero"]):
-        return "person on mountain top arms open birds in sky clouds airplane window wide open sky"
-    if any(w in ctx for w in ["cadere", "vuoto", "precipitar", "crollo"]):
-        return "view from high building down abstract falling shapes person looking down height dramatic"
-    if any(w in ctx for w in ["inseguit", "scappare", "fuga", "scappando"]):
-        return "person running at night dark alley light at end blurred motion tense chase atmosphere"
-    if any(w in ctx for w in ["nudo", "nuda", "vergogna", "imbarazz", "esposto"]):
-        return "person covering with blanket spotlight on stage crowd blurred shame concept"
-    if any(w in ctx for w in ["mare", "acqua", "oceano", "onda", "tsunami", "pioggia"]):
-        return "ocean waves slow motion underwater light rays rain on window calm stormy sea"
-    if any(w in ctx for w in ["casa", "stanza", "porta", "corridoio", "scalinata"]):
-        return "mysterious door light behind long corridor house interior shadows stairs low light"
-    if any(w in ctx for w in ["cane", "gatto", "serpente", "animale", "leone", "ragno"]):
-        return "animal silhouette fog close up eye animal surreal environment symbolic wildlife"
-    if any(w in ctx for w in ["esame", "scuola", "università", "lavoro", "colloquio", "licenziato"]):
-        return "student classroom stressed person office desk night alarm clock papers books"
-    if any(w in ctx for w in ["sogno lucido", "lucidi", "controllo sogno", "consapevole"]):
-        return "person floating space surreal landscape glowing moon mountains abstract geometric dream world"
-    if any(w in ctx for w in ["trauma", "incident", "shock", "attacco"]):
-        return "broken glass slow motion person sitting floor dark room dramatic shadow lighting"
-    if any(w in ctx for w in ["archetipo", "jung", "ombra", "inconscio", "psiche"]):
-        return "surreal human silhouette galaxy inside split face light shadow abstract psychological art"
-    if any(w in ctx for w in ["premonit", "spiritual", "segnale", "universo", "destino"]):
-        return "starry night sky person looking stars galaxy timelapse light beams from sky"
+    if any(w in ctx for w in ["bitcoin", "btc", "satoshi", "coin"]):
+        return "bitcoin golden coin close up, cryptocurrency digital gold, btc chart rising, blockchain network"
+    if any(w in ctx for w in ["trading", "chart", "candlestick", "grafico", "analisi"]):
+        return "crypto trading charts screen, candlestick patterns analysis, financial graphs data, trader laptop multiple monitors"
+    if any(w in ctx for w in ["wallet", "ledger", "trezor", "custodia", "sicurezza"]):
+        return "hardware wallet device hands, secure vault lock crypto, cold storage safety, seed phrase backup"
+    if any(w in ctx for w in ["defi", "staking", "yield", "liquidity", "pool"]):
+        return "defi decentralized finance network, staking rewards passive income, liquidity pool visualization, ethereum smart contract"
+    if any(w in ctx for w in ["ethereum", "eth", "smart contract", "altcoin"]):
+        return "ethereum logo blue purple, altcoin variety multiple coins, smart contract code digital, blockchain technology"
+    if any(w in ctx for w in ["exchange", "binance", "coinbase", "piattaforma", "comprare"]):
+        return "crypto exchange app interface smartphone, buying selling platform, trading screen laptop, financial app modern"
+    if any(w in ctx for w in ["nft", "web3", "metaverse", "metaverso"]):
+        return "nft digital art colorful, web3 futuristic concept, metaverse virtual world, blockchain innovation"
+    if any(w in ctx for w in ["mining", "miner", "gpu", "rig"]):
+        return "crypto mining rig gpu, blockchain mining farm, computer servers data center, technology infrastructure"
+    if any(w in ctx for w in ["portfolio", "diversific", "investiment", "strategi"]):
+        return "investment portfolio diversification, financial planning laptop, crypto asset allocation, professional investor workspace"
+    if any(w in ctx for w in ["truff", "scam", "phishing", "error", "evita"]):
+        return "warning caution red flag alert, scam fraud protection concept, security breach hacker, danger avoid risk"
+    if any(w in ctx for w in ["lungo termine", "hodl", "pazienza", "anni"]):
+        return "long term investment growth chart years, patient investor calm confidence, hodl diamond hands concept, time passage wealth"
     
     if kw and kw != "none":
-        return f"{kw}, dreamy night sky, surreal atmosphere, symbolic visuals, introspective person"
+        return f"{kw}, bitcoin cryptocurrency, trading charts investment, blockchain financial digital currency"
     
     return base
 
-def is_sogni_video_metadata(video_data, source):
-    """🔧 Filtro SOGNI - NO banned (sport/cucina/gaming/business) + atmosfera onirica"""
-    dream_keywords = ["dream", "night", "sky", "clouds", "moon", "stars", "surreal", "abstract", 
-                      "person", "thinking", "silhouette", "shadow", "light", "emotional", "reflective",
-                      "water", "ocean", "corridor", "dark", "mysterious", "spiritual", "cosmic"]
-    banned = ["football", "soccer", "basketball", "tennis", "sport", "workout", "gym", "fitness",
-              "kitchen", "cooking", "recipe", "food", "restaurant", "party", "festival", "concert",
-              "videogame", "gaming", "esports", "business", "stock market", "money", "dollar", "finance"]
+def is_crypto_video_metadata(video_data, source):
+    """🔧 Filtro CRYPTO/FINANCIAL - NO banned (animals/nature/sports) + keywords finance/tech"""
+    crypto_keywords = ["bitcoin", "crypto", "cryptocurrency", "blockchain", "trading", "finance", 
+                       "financial", "investment", "money", "chart", "graph", "stock", "market",
+                       "laptop", "computer", "screen", "data", "business", "professional", "office",
+                       "coins", "currency", "digital", "technology", "analytics", "wallet"]
+    banned = ["dog", "cat", "animal", "pet", "cooking", "food", "recipe", "gym", "fitness", 
+              "workout", "sports", "football", "nature", "forest", "beach", "mountain", "wedding", "party"]
     
     if source == "pexels":
         text = (video_data.get("description", "") + " " + " ".join(video_data.get("tags", []))).lower()
     else:
         text = " ".join(video_data.get("tags", [])).lower()
     
-    dream_count = sum(1 for kw in dream_keywords if kw in text)
+    crypto_count = sum(1 for kw in crypto_keywords if kw in text)
     has_banned = any(kw in text for kw in banned)
     
     if has_banned:
         status = "❌ BANNED"
-    elif dream_count >= 1:
-        status = f"✅ DREAM({dream_count})"
+    elif crypto_count >= 1:
+        status = f"✅ CRYPTO({crypto_count})"
     else:
-        status = f"⚠️ NEUTRAL(dream:{dream_count})"
+        status = f"⚠️ NEUTRAL(crypto:{crypto_count})"
     
     print(f"🔍 [{source}] '{text[:60]}...' → {status}", flush=True)
     return not has_banned
@@ -215,7 +203,7 @@ def download_file(url: str) -> str:
     return tmp_clip.name
 
 def fetch_clip_for_scene(scene_number: int, query: str, avg_scene_duration: float):
-    """🎯 Canale SOGNI: B-roll onirico. Fallback Pixabay se Pexels 0."""
+    """🎯 Canale CRYPTO: B-roll financial/trading. Fallback Pixabay se Pexels 0."""
     target_duration = min(4.0, avg_scene_duration)
     
     def try_pexels():
@@ -223,7 +211,7 @@ def fetch_clip_for_scene(scene_number: int, query: str, avg_scene_duration: floa
             return None
         headers = {"Authorization": PEXELS_API_KEY}
         params = {
-            "query": f"{query} dreamy night surreal abstract psychology",
+            "query": f"{query} bitcoin crypto trading finance investment",
             "orientation": "landscape",
             "per_page": 25,
             "page": random.randint(1, 3),
@@ -232,10 +220,10 @@ def fetch_clip_for_scene(scene_number: int, query: str, avg_scene_duration: floa
         if resp.status_code != 200:
             return None
         videos = resp.json().get("videos", [])
-        dream_videos = [v for v in videos if is_sogni_video_metadata(v, "pexels")]
-        print(f"🎯 Pexels: {len(videos)} totali → {len(dream_videos)} OK (no banned)", flush=True)
-        if dream_videos:
-            video = random.choice(dream_videos)
+        crypto_videos = [v for v in videos if is_crypto_video_metadata(v, "pexels")]
+        print(f"🎯 Pexels: {len(videos)} totali → {len(crypto_videos)} OK (no banned)", flush=True)
+        if crypto_videos:
+            video = random.choice(crypto_videos)
             for vf in video.get("video_files", []):
                 if vf.get("width", 0) >= 1280:
                     return download_file(vf["link"])
@@ -246,7 +234,7 @@ def fetch_clip_for_scene(scene_number: int, query: str, avg_scene_duration: floa
             return None
         params = {
             "key": PIXABAY_API_KEY,
-            "q": f"{query} dreamy night surreal abstract psychology",
+            "q": f"{query} bitcoin crypto trading finance investment",
             "per_page": 25,
             "safesearch": "true",
             "min_width": 1280,
@@ -256,7 +244,7 @@ def fetch_clip_for_scene(scene_number: int, query: str, avg_scene_duration: floa
             return None
         hits = resp.json().get("hits", [])
         for hit in hits:
-            if is_sogni_video_metadata(hit, "pixabay"):
+            if is_crypto_video_metadata(hit, "pixabay"):
                 videos = hit.get("videos", {})
                 for quality in ["large", "medium", "small"]:
                     if quality in videos and "url" in videos[quality]:
@@ -338,7 +326,7 @@ def process_video_async(job_id, data):
             row_number = 1
 
         print("=" * 80, flush=True)
-        print(f"✨ START SIGNIFICATO DEI SOGNI: {len(script)} char script, keywords: '{sheet_keywords}', row: {row_number}", flush=True)
+        print(f"₿ START BITCOIN & CRYPTO STRATEGIE: {len(script)} char script, keywords: '{sheet_keywords}', row: {row_number}", flush=True)
         print(f"🔍 DEBUG row_number RAW: '{row_number_raw}' → PARSED: '{row_number}'", flush=True)
         
         if not audiobase64:
@@ -378,7 +366,7 @@ def process_video_async(job_id, data):
                 print(f"🔧 Clip {i}/{num_scenes}", flush=True)
             timestamp = i * avg_scene_duration
             word_index = int(timestamp * words_per_second)
-            scene_context = " ".join(script_words[word_index: word_index + 7]) if word_index < len(script_words) else "dreamlike night sky surreal clouds moonlight"
+            scene_context = " ".join(script_words[word_index: word_index + 7]) if word_index < len(script_words) else "bitcoin cryptocurrency trading charts investment"
             scene_query = pick_visual_query(scene_context, sheet_keywords)
             scene_assignments.append({
                 "scene": i + 1, "timestamp": round(timestamp, 1),
@@ -498,7 +486,7 @@ def process_video_async(job_id, data):
             except Exception:
                 pass
         
-        print(f"✅ ✨ VIDEO SIGNIFICATO DEI SOGNI COMPLETO: {real_duration/60:.1f}min → {public_url}", flush=True)
+        print(f"✅ ₿ VIDEO BITCOIN & CRYPTO STRATEGIE COMPLETO: {real_duration/60:.1f}min → {public_url}", flush=True)
         
         job.update({
             "status": "completed",
